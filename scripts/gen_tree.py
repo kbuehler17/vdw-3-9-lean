@@ -86,7 +86,7 @@ for fi, chunk in enumerate(rfiles):
     deps = sorted(deps, key=lambda d: (d[0], int(d[1:])))
     imports = f"public import {NS}.Base\n" + "".join(f"public import {NS}.{d}\n" for d in deps)
     # elaborate sequentially: async elaboration of 700 theorems spawns hundreds of threads and
-    # hits the 512-process cgroup limit of the build machine
+    # hits the build machine's thread limit
     (outdir / f"R{fi}.lean").write_text(HEADER.format(imports=imports) + "set_option Elab.async false\n\n"
                                         + "\n".join(body) + f"\nend {NS}\n")
 top = name_of[(0, 0)]

@@ -59,14 +59,13 @@ with more than 5,000 descendants is its own theorem.
 
 `lake exe cache get && lake build`, then `lake env lean Check.lean` to print the axioms of
 `Green14.W_3_9`. Lean `v4.37.0-rc2`, Mathlib `v4.37.0-rc2` (pinned in `lake-manifest.json`).
-The build recorded below used the same Mathlib revision from a local checkout
-(`scripts/lakefile.local-path.toml`).
+The build recorded below used this same Mathlib revision.
 
 Build record (2026-12-07, shared 4-core / 8 GB machine, at most two Lean processes): the 72 leaf
 files took 4,341 s wall (about 72 min, roughly 1–2 min per file, about 0.8 ms per search node);
 `R0`–`R7`, `Root`, `Main` and the rest about 1 min. Peak resident memory of a Lean process was
 about 1.3 GB. The `R*` files set `Elab.async false`: elaborating their 700 theorems in parallel
-spawned several hundred threads and hit the machine's 512-process limit.
+spawned several hundred threads and hit the build machine's thread limit.
 
 Written with AI assistance: by Fermat, an AI assistant, for Kevin Buehler, following the
 method and code of Kevin Buehler's vdw-3-7-lean / vdw-3-8-lean. Checked by the Lean kernel.

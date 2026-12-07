@@ -4,7 +4,7 @@
 # to .lake/buildlogs/.  Usage: scripts/build_leaves.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
-export PATH=/opt/math/elan/bin:$PATH
+export PATH="${ELAN_HOME:-$HOME/.elan}/bin:$PATH"
 JOBS=${JOBS:-2}
 mkdir -p .lake/buildlogs
 lake build VdW39.Base > .lake/buildlogs/Base.log 2>&1
