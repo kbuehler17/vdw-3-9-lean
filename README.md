@@ -7,7 +7,8 @@ progression or a blue 9-term arithmetic progression.
 - `Challenge.lean`: the statement (with `sorry`), the same as `Green14.W_3_9` in
   [formal-conjectures](https://github.com/google-deepmind/formal-conjectures)
   (`FormalConjectures/GreensOpenProblems/14.lean`), with the definitions copied verbatim.
-  Source of the value: Ahmed–Kullmann–Snevily 2014 [AKS14], Table 1.
+  Source of the value: Beeler and O'Neil 1979 [BO79]; listed as a known value in
+  Ahmed–Kullmann–Snevily 2014, Table 1.
 - `Solution.lean`: the proved statement. Axioms: `propext`, `Classical.choice`, `Quot.sound`.
   No `sorry`, no `native_decide`.
 - `VdW39/`: the proof.

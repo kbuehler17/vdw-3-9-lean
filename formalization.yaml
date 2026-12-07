@@ -21,6 +21,20 @@ classification:
   msc2020: ["05D10", "11B25"]
 
 sources:
+  - title: "Some new van der Waerden numbers"
+    authors:
+      - "Michael D. Beeler"
+      - "Patrick E. O'Neil"
+    type: "article"
+    id: "Discrete Mathematics 28(2) (1979), 135-146. doi:10.1016/0012-365X(79)90090-6"
+    relationship: "formalizes"
+    note: >-
+      Gives w(2;3,9) = 77, computed by computer search. This project re-proves it in Lean
+      with its own search procedure and its own correctness proof; it does not translate
+      the authors' code or certificates.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
   - title: "On the van der Waerden numbers w(2;3,t)"
     authors:
       - "Tanbir Ahmed"
@@ -28,11 +42,10 @@ sources:
       - "Hunter Snevily"
     type: "article"
     id: "Discrete Applied Mathematics 174 (2014), 27-51"
-    relationship: "formalizes"
+    relationship: "background"
     note: >-
-      Table 1 gives w(2;3,9) = 77, a known result computed by SAT-style search. This project
-      re-proves it in Lean with its own search procedure and its own correctness proof; it does
-      not translate the authors' code or certificates.
+      Table 1 lists w(2;3,9) = 77 as a known value, with Beeler and O'Neil among its
+      references; this project does not use the authors' code or certificates.
     license: "unknown"
     author_endorsement: "not-contacted"
 
@@ -110,7 +123,7 @@ review:
 alignment:
   namespace: "Green14"
   statements:
-    - source: "W(3,9) = 77 (Ahmed-Kullmann-Snevily 2014, Table 1; Green, 100 open problems, #14)"
+    - source: "W(3,9) = 77 (Beeler and O'Neil 1979; listed in Ahmed-Kullmann-Snevily 2014, Table 1; Green, 100 open problems, #14)"
       lean: "Green14.W_3_9"
       module: "Challenge"
       status: "proved"
