@@ -1,0 +1,121 @@
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "W(3,9) = 77: a Lean proof of a van der Waerden number"
+  description: >-
+    A Lean 4 proof that the van der Waerden number W(3,9) equals 77: every red/blue colouring of
+    1..77 contains a red 3-term arithmetic progression or a blue 9-term arithmetic progression,
+    and an explicit colouring of 1..76 avoids both. The upper bound is an exhaustive search tree
+    (10,587,675 nodes) whose correctness is proved in Lean; its 3,794 leaves (at most 5,000 nodes
+    each) are closed by kernel evaluation (decide +kernel) and its 5,451 internal nodes are
+    separate theorems.
+  authors:
+    - "Kevin Buehler (GitHub: Kbuehler17), with AI assistance"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Kevin Buehler (GitHub: Kbuehler17)"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D10", "11B25"]
+
+sources:
+  - title: "On the van der Waerden numbers w(2;3,t)"
+    authors:
+      - "Tanbir Ahmed"
+      - "Oliver Kullmann"
+      - "Hunter Snevily"
+    type: "article"
+    id: "Discrete Applied Mathematics 174 (2014), 27-51"
+    relationship: "formalizes"
+    note: >-
+      Table 1 gives w(2;3,9) = 77, a known result computed by SAT-style search. This project
+      re-proves it in Lean with its own search procedure and its own correctness proof; it does
+      not translate the authors' code or certificates.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+  - title: "Ben Green, 100 open problems, Problem 14 (W(3,k))"
+    type: "web post"
+    relationship: "background"
+    location: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/14.lean"
+    relationship: "other"
+    note: >-
+      The statement W_3_9 : W 3 9 = 77 and the definitions of W and
+      mixedMonoAPGuaranteeSet in Challenge.lean are copied from this file (stated there with
+      sorry). Set.IsAPOfLength is copied from
+      FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean in the same repository.
+
+  - id: "https://github.com/Kbuehler17/vdw-3-7-lean"
+    relationship: "other"
+    note: >-
+      The method and most of the code (search procedure, soundness proof, Main) are adapted from
+      Kevin Buehler's W(3,7) = 46 and W(3,8) = 58 proofs (vdw-3-7-lean, vdw-3-8-lean), written by
+      the Instinct AI agent operated by Kevin Buehler.
+
+status:
+  scope: >-
+    Formalizes exactly W 3 9 = 77 for the definition W k r = sInf of the set of N
+    such that every 2-colouring of 1..N (colour 0 or 1) has a colour-0 AP of length k or a
+    colour-1 AP of length r. Nothing weaker is proved and no hypotheses are added. The statement
+    is for the two-colour, off-diagonal case only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "Fermat, an AI assistant (Claude Code), working for Kevin Buehler"
+      tool_setup: >-
+        An AI assistant with a Lean 4 / Mathlib toolchain adapted the W(3,8) search procedure
+        and correctness proof to the new parameters, rewrote the kernel-evaluated AP tests with
+        accelerated Nat primitives (about 4x faster per search node), generated the
+        decomposition into kernel-checked leaves and internal-node theorems with a script, and
+        did the packaging.
+      cost:
+        wall_time: "about 75 minutes of build wall time with two Lean processes (72 min for the leaves), plus agent time for writing and testing"
+        spend_usd: "not tracked"
+        hardware: "shared machine, 4 CPUs (at most 2 Lean processes used), 8 GB RAM"
+      prompting_notes: >-
+        The assistant was asked to adapt the architecture of Kevin Buehler's vdw-3-8-lean to
+        W(3,9) = 77; no proof text beyond that repository was supplied.
+  spend_usd: "not tracked"
+  notes: >-
+    The proof was written by an AI assistant. The statement was copied from formal-conjectures,
+    not written by the assistant. Correctness rests on the Lean kernel, not on human reading of
+    the proof terms. Built against Mathlib v4.37.0-rc2 (Lean v4.37.0-rc2).
+
+fidelity:
+  divergences: >-
+    None known. The informal result is w(2;3,9) = 77 in the notation of the
+    source, and the formal W uses the formal-conjectures definition, which quantifies over all
+    colourings Icc 1 N -> Fin 2 and uses Set.IsAPOfLength.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Mechanical checks: lake build succeeds against Mathlib v4.37.0-rc2 and #print axioms shows
+    only propext, Classical.choice and Quot.sound. lake comparator (and the NanoDa and con-ron
+    kernels) has NOT been run. No independent human mathematical review has been performed. The
+    Challenge definitions were compared textually with the formal-conjectures source.
+
+alignment:
+  namespace: "Green14"
+  statements:
+    - source: "W(3,9) = 77 (Ahmed-Kullmann-Snevily 2014, Table 1; Green, 100 open problems, #14)"
+      lean: "Green14.W_3_9"
+      module: "Challenge"
+      status: "proved"
+      note: "Proof in Solution via VdW39.Main (Green14.W_3_9_aux)."
+
+acknowledgements: >-
+  Kevin Buehler's vdw-3-7-lean and vdw-3-8-lean, from which the method is adapted. Lean 4,
+  Mathlib and the formal-conjectures project (Google DeepMind) for the statement and AP library.

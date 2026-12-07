@@ -1,0 +1,20 @@
+name = "vdw39"
+version = "0.1.0"
+defaultTargets = ["VdW39", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc2"
+
+[[lean_lib]]
+name = "VdW39"
+globs = ["VdW39", "VdW39.+"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
