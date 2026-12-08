@@ -58,12 +58,9 @@ related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/14.lean"
     relationship: "other"
     note: >-
-      The statement W_3_9 : W 3 9 = 77 and the signatures of W and
-      mixedMonoAPGuaranteeSet are taken from this file (stated there with sorry).
-      In Challenge.lean the four definition bodies are sorry holes, as the comparator's
-      definition-hole contract requires; the Solution side carries the definitions,
-      copied verbatim, in VdW39/Main.lean. Set.IsAPOfLength and Set.IsAPOfLengthWith are
-      copied verbatim into VdW39/AP.lean from
+      The statement W_3_9 : W 3 9 = 77 and the definitions of W and
+      mixedMonoAPGuaranteeSet in Challenge.lean are copied from this file (stated there with
+      sorry). Set.IsAPOfLength is copied from
       FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean in the same repository.
 
   - id: "https://github.com/Kbuehler17/vdw-3-7-lean"
